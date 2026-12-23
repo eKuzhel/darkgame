@@ -1,0 +1,68 @@
+@use 'sass:map';
+
+// c — текст, u и bv — заголовки; числа — кегль и насыщенность
+$typography-presets: (
+  c-14-400: (
+    font-family: $font-family-circe-name,
+    font-size: em(14),
+    font-weight: 400,
+    line-height: em(14, 12),
+  ),
+  c-16-400: (
+    font-family: $font-family-circe-name,
+    font-size: em(16),
+    font-weight: 400,
+    line-height: em(20, 16),
+  ),
+  c-18-400: (
+    font-family: $font-family-circe-name,
+    font-size: em(18),
+    font-weight: 400,
+    line-height: em(24, 18),
+  ),
+  u-24-700: (
+    font-family: $font-family-uni-sans-name,
+    font-size: em(24),
+    font-weight: 700,
+    line-height: 1.2,
+    text-transform: uppercase,
+  ),
+  bv-h1: (
+    font-family: $font-family-uni-sans-name,
+    font-size: em(40),
+    font-weight: 700,
+    line-height: em(44, 40),
+    text-transform: uppercase,
+  ),
+  bv-h3: (
+    font-family: $font-family-uni-sans-name,
+    font-size: em(20),
+    font-weight: 700,
+    line-height: em(24, 20),
+    text-transform: uppercase,
+  ),
+  bv-h4: (
+    font-family: $font-family-uni-sans-name,
+    font-size: em(16),
+    font-weight: 700,
+    line-height: em(18, 16),
+    text-transform: uppercase,
+  ),
+  bv-tag: (
+    font-family: $font-family-uni-sans-name,
+    font-size: em(14),
+    font-weight: 700,
+    line-height: em(17, 14),
+    text-transform: uppercase,
+  ),
+);
+
+@mixin typography($preset-name) {
+  @if not map.has-key($typography-presets, $preset-name) {
+    @error 'Типографика с именем #{$preset-name} не найдена';
+  }
+
+  @each $property, $value in map.get($typography-presets, $preset-name) {
+    #{$property}: $value;
+  }
+}

@@ -1,0 +1,97 @@
+@import 'new/utils';
+
+$latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+  U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+  U+2215, U+FEFF, U+FFFD;
+$cyrillic: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+
+// size-adjust сжимает широкие шрифты: вёрстка рассчитана на более узкие
+@mixin font-face($family, $package, $weight, $size) {
+  @each $subset, $range in (latin: $latin, cyrillic: $cyrillic) {
+    @font-face {
+      font-family: $family;
+      font-style: normal;
+      font-weight: $weight;
+      font-display: swap;
+      src: url('@fontsource/#{$package}/files/#{$package}-#{$subset}-#{$weight}-normal.woff2')
+        format('woff2');
+      unicode-range: $range;
+      size-adjust: $size;
+    }
+  }
+}
+
+@include font-face('Montserrat', 'montserrat', 700, 86%);
+@include font-face('Montserrat', 'montserrat', 900, 86%);
+@include font-face('Golos Text', 'golos-text', 400, 94%);
+@include font-face('Golos Text', 'golos-text', 700, 94%);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Макет: 1920 в ширину или 1000 в высоту в альбоме, 393 в ширину в портрете
+:root {
+  font-size: calc(1600vw / 393);
+
+  @include media-landscape {
+    font-size: calc(1600vw / 1920);
+  }
+
+  @media (orientation: landscape) and (min-aspect-ratio: 1366/767) {
+    font-size: 1.6vh;
+  }
+}
+
+html {
+  background-color: $color-black;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.25 $font-family-circe-name;
+  color: $color-white;
+  background-color: $color-black;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  font-size: 1em;
+  font-weight: 700;
+}
+
+b {
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+// рамку в фокусе поле рисует само
+input:focus {
+  outline: none;
+}

@@ -1,0 +1,12 @@
+.git
+.claude
+node_modules
+dist
+data
+deploy
+tools
+.env*
+*.log
+**/.DS_Store
+**/*.test.mjs
+server/helpers.mjs

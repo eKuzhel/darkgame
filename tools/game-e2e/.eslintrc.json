@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "import/extensions": "off",
+    "import/prefer-default-export": "off",
+    "no-await-in-loop": "off",
+    "no-bitwise": "off",
+    "no-param-reassign": "off",
+    "no-restricted-globals": "off",
+    "no-restricted-syntax": "off",
+    "no-underscore-dangle": "off"
+  }
+}

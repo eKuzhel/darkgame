@@ -1,0 +1,43 @@
+@use 'sass:math';
+
+@function em($pixels, $context: $font-size-default) {
+  @return #{math.div($pixels, $context)}em;
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// По ориентации, как масштаб :root в main.scss. Вёрстка на em() должна переключаться
+// по тому же условию, иначе на портретном планшете она вылезает за экран.
+@mixin media-portrait {
+  @media (orientation: portrait) {
+    @content;
+  }
+}
+
+@mixin media-landscape {
+  @media (orientation: landscape) {
+    @content;
+  }
+}
+
+@mixin text-clamp($lines: 1) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

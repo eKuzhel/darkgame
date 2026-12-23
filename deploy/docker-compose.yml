@@ -1,0 +1,39 @@
+name: darkgame
+
+services:
+  darkgame:
+    container_name: darkgame
+    image: darkgame
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:13500:8080'
+    environment:
+      LIVES_MAX: ${LIVES_MAX:-5}
+      LIFE_REGEN_MIN: ${LIFE_REGEN_MIN:-30}
+      PLAYERS_PER_HOUR: ${PLAYERS_PER_HOUR:-10}
+    volumes:
+      - data:/data
+    mem_limit: 256m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/healthz').then((res) => process.exit(res.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  data:
